@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation 5 - Nextstage Technology</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .produto-detalhe {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        main > h2 {
+            text-align: center;
+            color: #43b5ff;
+            text-shadow: 0 0 10px #008cff, 0 0 22px #0066ff;
+        }
+
+        .galeria-produto {
+            width: 100%;
+        }
+
+        .imagem-principal-container {
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+            background: #fff;
+            border: 2px solid #168cff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 12px #007bff, 0 0 25px rgba(0, 123, 255, 0.35);
+        }
+
+        .imagem-principal {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.4);
+            transition: transform 0.3s;
+        }
+
+        .imagem-principal:hover {
+            transform: scale(1.48);
+        }
+
+        .miniaturas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .miniaturas img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            background: white;
+            border: 2px solid #168cff;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .miniaturas img:hover {
+            border-color: #55c7ff;
+            box-shadow: 0 0 12px #008cff;
+            transform: translateY(-3px);
+        }
+
+        .informacoes-produto {
+            background: linear-gradient(145deg, #101d32, #080e1b);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #168cff;
+            box-shadow: 0 0 14px rgba(0, 123, 255, 0.5),
+                        inset 0 0 20px rgba(0, 123, 255, 0.08);
+            color: #fff;
+        }
+
+        .informacoes-produto h2,
+        .informacoes-produto h3 {
+            color: #49baff;
+            text-shadow: 0 0 9px rgba(0, 140, 255, 0.75);
+        }
+
+        .informacoes-produto h2 {
+            line-height: 1.4;
+        }
+
+        .informacoes-produto p {
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        .informacoes-produto h3 {
+            margin-top: 25px;
+        }
+
+        .lista-especificacoes {
+            padding-left: 22px;
+            line-height: 2;
+            color: #fff !important;
+        }
+
+        .lista-especificacoes li,
+        .lista-especificacoes li strong {
+            color: #fff !important;
+        }
+
+        .preco-detalhe {
+            color: #43b5ff !important;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 25px;
+            text-shadow: 0 0 10px #008cff, 0 0 20px rgba(0, 140, 255, 0.6);
+        }
+
+        .botao-adicionar-detalhe {
+            display: block;
+            width: 100%;
+            padding: 14px 18px;
+            margin-top: 12px;
+            border: 1px solid #65caff;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #087cff, #0050c8);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 123, 255, 0.65);
+            transition: 0.3s;
+        }
+
+        .botao-adicionar-detalhe:hover {
+            background: linear-gradient(135deg, #20aaff, #0870ec);
+            box-shadow: 0 0 18px #008cff, 0 0 30px rgba(0, 140, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .botao-voltar {
+            display: inline-block;
+            background: #102b4d;
+            color: white;
+            padding: 11px 20px;
+            border: 1px solid #168cff;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .botao-voltar:hover {
+            background: #087cff;
+            box-shadow: 0 0 14px #008cff;
+        }
+
+        header nav a {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            margin: 5px 9px;
+            transition: 0.3s;
+        }
+
+        header nav a::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: #39aaff;
+            box-shadow: 0 0 7px #008cff, 0 0 13px #008cff;
+            vertical-align: middle;
+        }
+
+        header nav a:hover {
+            color: #55c7ff;
+            text-shadow: 0 0 10px #008cff;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.ativo {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .fechar-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .seta-lightbox {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+            padding: 15px;
+            user-select: none;
+        }
+
+        .seta-esquerda {
+            left: 10px;
+        }
+
+        .seta-direita {
+            right: 10px;
+        }
+
+        .contador-lightbox {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 16px;
+        }
+
+        @media (max-width: 950px) {
+            .produto-detalhe {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .imagem-principal-container {
+                height: 380px;
+            }
+
+            .informacoes-produto {
+                padding: 20px;
+            }
+
+            .preco-detalhe {
+                font-size: 26px;
+            }
+
+            .lightbox img {
+                max-width: 95%;
+                max-height: 75%;
+            }
+
+            .seta-lightbox {
+                font-size: 35px;
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .imagem-principal-container {
+                height: 280px;
+            }
+
+            .miniaturas img {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Nextstage Technology</h1>
+        <h2>Tecnologia para o próximo nível</h2>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="quem-somos.html">Quem Somos</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <h2>Detalhes do Produto</h2>
+
+        <div class="produto-detalhe">
+
+            <div class="galeria-produto">
+
+                <div class="imagem-principal-container"
+                     onclick="abrirLightboxConsole()">
+
+                    <img
+                        src="imagens/console-1.jpg"
+                        alt="Console PlayStation 5 Slim Digital"
+                        class="imagem-principal"
+                        id="imagemPrincipal">
+
+                </div>
+
+                <div class="miniaturas">
+
+                    <img src="imagens/console-1.jpg"
+                         alt="PlayStation 5 Digital imagem 1"
+                         onclick="trocarImagemConsole(0)">
+
+                    <img src="imagens/console-2.jpg"
+                         alt="PlayStation 5 Digital imagem 2"
+                         onclick="trocarImagemConsole(1)">
+
+                    <img src="imagens/console-3.jpg"
+                         alt="PlayStation 5 Digital imagem 3"
+                         onclick="trocarImagemConsole(2)">
+
+                    <img src="imagens/console-4.jpg"
+                         alt="PlayStation 5 Digital imagem 4"
+                         onclick="trocarImagemConsole(3)">
+
+                </div>
+
+            </div>
+
+            <div class="informacoes-produto">
+
+                <h2>Console Sony PlayStation 5 Slim Digital</h2>
+
+                <p>
+                    O PlayStation 5 Slim Digital oferece uma experiência
+                    de jogo de última geração, com gráficos impressionantes,
+                    carregamentos rápidos e desempenho avançado.
+                </p>
+
+                <h3>Especificações Técnicas</h3>
+
+                <ul class="lista-especificacoes">
+                    <li><strong>Marca:</strong> Sony</li>
+                    <li><strong>Modelo:</strong> PlayStation 5 Slim Digital</li>
+                    <li><strong>Armazenamento:</strong> SSD de 825 GB</li>
+                    <li><strong>Memória RAM:</strong> 16 GB GDDR6</li>
+                    <li><strong>Processador:</strong> AMD Ryzen Zen 2</li>
+                    <li><strong>Processador gráfico:</strong> AMD Radeon RDNA</li>
+                    <li><strong>Leitor de disco:</strong> Não possui</li>
+                    <li><strong>Conectividade:</strong> Wi-Fi e Bluetooth</li>
+                    <li><strong>Resolução:</strong> Até 4K</li>
+                    <li><strong>Plataforma:</strong> PlayStation 5</li>
+                </ul>
+
+                <p class="preco-detalhe">R$ 4.599,90</p>
+
+                <button
+                    type="button"
+                    class="botao-adicionar-detalhe adicionar-carrinho"
+                    data-nome="Console Sony PlayStation 5 Slim Digital"
+                    data-preco="4599.90"
+                    data-imagem="imagens/console-1.jpg">
+                    Adicionar ao carrinho
+                </button>
+
+                <a href="produtos.html" class="botao-voltar">
+                    Voltar aos Produtos
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div class="lightbox" id="lightbox">
+
+        <span class="fechar-lightbox"
+              onclick="fecharLightboxConsole()">&times;</span>
+
+        <span class="seta-lightbox seta-esquerda"
+              onclick="mudarImagemConsole(-1)">&#10094;</span>
+
+        <img src="imagens/console-1.jpg"
+             alt="PlayStation 5 ampliado"
+             id="imagemLightbox">
+
+        <span class="seta-lightbox seta-direita"
+              onclick="mudarImagemConsole(1)">&#10095;</span>
+
+        <div class="contador-lightbox" id="contadorLightbox">
+            1 / 4
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Nextstage Technology - Qualidade por preço justo.</p>
+        <p>Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const imagensConsole = [
+            "imagens/console-1.jpg",
+            "imagens/console-2.jpg",
+            "imagens/console-3.jpg",
+            "imagens/console-4.jpg"
+        ];
+
+        let indiceConsole = 0;
+
+        function trocarImagemConsole(indice) {
+            indiceConsole = indice;
+            document.getElementById("imagemPrincipal").src =
+                imagensConsole[indiceConsole];
+        }
+
+        function abrirLightboxConsole() {
+            document.getElementById("lightbox").classList.add("ativo");
+            atualizarLightboxConsole();
+        }
+
+        function atualizarLightboxConsole() {
+            document.getElementById("imagemLightbox").src =
+                imagensConsole[indiceConsole];
+
+            document.getElementById("contadorLightbox").textContent =
+                (indiceConsole + 1) + " / " + imagensConsole.length;
+        }
+
+        function mudarImagemConsole(direcao) {
+            indiceConsole += direcao;
+
+            if (indiceConsole >= imagensConsole.length) {
+                indiceConsole = 0;
+            }
+
+            if (indiceConsole < 0) {
+                indiceConsole = imagensConsole.length - 1;
+            }
+
+            trocarImagemConsole(indiceConsole);
+            atualizarLightboxConsole();
+        }
+
+        function fecharLightboxConsole() {
+            document.getElementById("lightbox").classList.remove("ativo");
+        }
+
+        document.getElementById("lightbox").addEventListener("click", function(event) {
+            if (event.target === this) {
+                fecharLightboxConsole();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            const lightbox = document.getElementById("lightbox");
+
+            if (!lightbox.classList.contains("ativo")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                fecharLightboxConsole();
+            }
+
+            if (event.key === "ArrowRight") {
+                mudarImagemConsole(1);
+            }
+
+            if (event.key === "ArrowLeft") {
+                mudarImagemConsole(-1);
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

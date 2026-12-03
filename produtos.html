@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Nextage Technology</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Nextstage Technology</h1>
+        <p>Tecnologia para o próximo nível</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="quem-somos.html">Quem Somos</a>
+        <a href="contato.html">Contato</a>
+        <a href="#carrinho" class="carrinho-link">
+            🛒 Carrinho (<span id="quantidadeCarrinho">0</span>)
+        </a>
+    </nav>
+
+    <main class="pagina-produtos">
+
+        <h2>Nossos Produtos</h2>
+
+        <!-- PESQUISA DE PRODUTOS -->
+
+        <div class="area-pesquisa">
+
+            <input
+                type="search"
+                id="pesquisaProduto"
+                placeholder="Pesquisar produto pelo nome..."
+                aria-label="Pesquisar produtos">
+
+        </div>
+
+        <!-- FILTROS DE CATEGORIA -->
+
+        <div class="filtros-produtos">
+
+            <button type="button" class="filtro-btn ativo"
+                data-categoria="todos">
+                Todos
+            </button>
+
+            <button type="button" class="filtro-btn"
+                data-categoria="games">
+                Games
+            </button>
+
+            <button type="button" class="filtro-btn"
+                data-categoria="informatica">
+                Informática
+            </button>
+
+            <button type="button" class="filtro-btn"
+                data-categoria="escritorio">
+                Escritório
+            </button>
+
+        </div>
+
+        <!-- ORDENAÇÃO DE PRODUTOS -->
+
+        <div class="ordenacao-produtos">
+
+            <label for="ordenarProdutos">Ordenar por:</label>
+
+            <select id="ordenarProdutos">
+
+                <option value="padrao">Ordem padrão</option>
+                <option value="menor-preco">Menor preço</option>
+                <option value="maior-preco">Maior preço</option>
+                <option value="nome">Nome (A–Z)</option>
+
+            </select>
+
+        </div>
+
+        <p id="contadorProdutos" class="contador-produtos">
+            Exibindo 9 produtos
+        </p>
+
+        <!-- VITRINE DE PRODUTOS -->
+
+        <div class="produtos" id="listaProdutos">
+
+            <div class="produto" data-categoria="informatica">
+                <img src="imagens/notebook-1.jpg"
+                    alt="Notebook ASUS Vivobook 16">
+                <h3>Notebook ASUS Vivobook 16 X1605</h3>
+                <p>R$ 2.499,00</p>
+                <a href="notebook.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="games">
+                <img src="imagens/teclado-1.jpg"
+                    alt="Teclado Redragon Kumara">
+                <h3>Teclado Gamer Redragon Kumara K552 RGB</h3>
+                <p>R$ 199,00</p>
+                <a href="teclado.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="games">
+                <img src="imagens/mouse-1.jpg"
+                    alt="Mouse Logitech G203">
+                <h3>Mouse Gamer Logitech G203 LIGHTSYNC</h3>
+                <p>R$ 89,00</p>
+                <a href="mouse.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="games">
+                <img src="imagens/headset-1.jpg"
+                    alt="Headset HyperX Cloud Stinger 2">
+                <h3>Headset HyperX Cloud Stinger 2</h3>
+                <p>R$ 159,00</p>
+                <a href="headset.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="games">
+                <img src="imagens/mousepad-1.jpg"
+                    alt="Mousepad Redragon Xeon P041">
+                <h3>Mousepad Gamer Redragon Xeon P041</h3>
+                <p>R$ 89,90</p>
+                <a href="mousepad.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="games">
+                <img src="imagens/controle-dualsense-1.jpg"
+                    alt="Controle Sony DualSense PS5">
+                <h3>Controle Sem Fio Sony DualSense para PS5</h3>
+                <p>R$ 429,90</p>
+                <a href="controle.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="games">
+                <img src="imagens/console-1.jpg"
+                    alt="Console Sony PlayStation 5 Slim Digital">
+                <h3>Console Sony PlayStation 5 Slim Digital</h3>
+                <p>R$ 4.599,90</p>
+                <a href="console.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="escritorio">
+                <img src="imagens/impressora-1.jpg"
+                    alt="Impressora Epson EcoTank L3250">
+                <h3>Impressora Multifuncional Epson EcoTank L3250</h3>
+                <p>R$ 1.099,90</p>
+                <a href="impressora.html">Ver detalhes</a>
+            </div>
+
+            <div class="produto" data-categoria="informatica">
+                <img src="imagens/monitor-1.jpg"
+                    alt="Monitor Samsung T350 24 polegadas">
+                <h3>Monitor Samsung T350 24” Full HD</h3>
+                <p>R$ 699,90</p>
+                <a href="monitor.html">Ver detalhes</a>
+            </div>
+
+        </div>
+
+        <p id="nenhumProduto" class="nenhum-produto"
+            style="display: none;">
+            Nenhum produto encontrado. Tente outra pesquisa.
+        </p>
+
+        <!-- CARRINHO DE COMPRAS -->
+
+        <section class="area-carrinho" id="carrinho">
+
+            <h2>Meu Carrinho 🛒</h2>
+
+            <p id="carrinhoVazio">
+                Seu carrinho está vazio.
+            </p>
+
+            <div id="listaCarrinho" class="lista-carrinho">
+            </div>
+
+            <div class="resumo-carrinho">
+
+                <p>
+                    Quantidade de itens:
+                    <strong id="totalItensCarrinho">0</strong>
+                </p>
+
+                <p>
+                    Valor total:
+                    <strong id="valorTotalCarrinho">R$ 0,00</strong>
+                </p>
+
+                <button type="button" id="limparCarrinho">
+                    Limpar carrinho
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nextstage Technology - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

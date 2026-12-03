@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressora Epson EcoTank L3250 - Nextstage Technology</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .produto-detalhe {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        main > h2 {
+            text-align: center;
+            color: #43b5ff;
+            text-shadow: 0 0 10px #008cff, 0 0 22px #0066ff;
+        }
+
+        .galeria-produto {
+            width: 100%;
+        }
+
+        .imagem-principal-container {
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+            background: #fff;
+            border: 2px solid #168cff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 12px #007bff, 0 0 25px rgba(0, 123, 255, 0.35);
+        }
+
+        .imagem-principal {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.4);
+            transition: transform 0.3s;
+        }
+
+        .imagem-principal:hover {
+            transform: scale(1.48);
+        }
+
+        .miniaturas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .miniaturas img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            background: white;
+            border: 2px solid #168cff;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .miniaturas img:hover {
+            border-color: #55c7ff;
+            box-shadow: 0 0 12px #008cff;
+            transform: translateY(-3px);
+        }
+
+        .informacoes-produto {
+            background: linear-gradient(145deg, #101d32, #080e1b);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #168cff;
+            box-shadow: 0 0 14px rgba(0, 123, 255, 0.5),
+                        inset 0 0 20px rgba(0, 123, 255, 0.08);
+            color: #fff;
+        }
+
+        .informacoes-produto h2,
+        .informacoes-produto h3 {
+            color: #49baff;
+            text-shadow: 0 0 9px rgba(0, 140, 255, 0.75);
+        }
+
+        .informacoes-produto h2 {
+            line-height: 1.4;
+        }
+
+        .informacoes-produto p {
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        .informacoes-produto h3 {
+            margin-top: 25px;
+        }
+
+        .lista-especificacoes {
+            padding-left: 22px;
+            line-height: 2;
+            color: #fff !important;
+        }
+
+        .lista-especificacoes li,
+        .lista-especificacoes li strong {
+            color: #fff !important;
+        }
+
+        .preco-detalhe {
+            color: #43b5ff !important;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 25px;
+            text-shadow: 0 0 10px #008cff, 0 0 20px rgba(0, 140, 255, 0.6);
+        }
+
+        .botao-adicionar-detalhe {
+            display: block;
+            width: 100%;
+            padding: 14px 18px;
+            margin-top: 12px;
+            border: 1px solid #65caff;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #087cff, #0050c8);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 123, 255, 0.65);
+            transition: 0.3s;
+        }
+
+        .botao-adicionar-detalhe:hover {
+            background: linear-gradient(135deg, #20aaff, #0870ec);
+            box-shadow: 0 0 18px #008cff, 0 0 30px rgba(0, 140, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .botao-voltar {
+            display: inline-block;
+            background: #102b4d;
+            color: white;
+            padding: 11px 20px;
+            border: 1px solid #168cff;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .botao-voltar:hover {
+            background: #087cff;
+            box-shadow: 0 0 14px #008cff;
+        }
+
+        header nav a {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            margin: 5px 9px;
+            transition: 0.3s;
+        }
+
+        header nav a::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: #39aaff;
+            box-shadow: 0 0 7px #008cff, 0 0 13px #008cff;
+            vertical-align: middle;
+        }
+
+        header nav a:hover {
+            color: #55c7ff;
+            text-shadow: 0 0 10px #008cff;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.ativo {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .fechar-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .seta {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+            padding: 15px;
+            user-select: none;
+        }
+
+        .seta-esquerda {
+            left: 15px;
+        }
+
+        .seta-direita {
+            right: 15px;
+        }
+
+        .contador-imagens {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 16px;
+        }
+
+        @media (max-width: 950px) {
+            .produto-detalhe {
+                grid-template-columns: 1fr;
+            }
+
+            .imagem-principal-container {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .imagem-principal-container {
+                height: 350px;
+            }
+
+            .informacoes-produto {
+                padding: 20px;
+            }
+
+            .lightbox img {
+                max-width: 95%;
+                max-height: 75%;
+            }
+
+            .seta {
+                font-size: 35px;
+                padding: 8px;
+            }
+
+            .preco-detalhe {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .imagem-principal-container {
+                height: 280px;
+            }
+
+            .miniaturas img {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Nextstage Technology</h1>
+        <h2>Tecnologia para o próximo nível</h2>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="quem-somos.html">Quem Somos</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <h2>Detalhes do Produto</h2>
+
+        <section class="produto-detalhe">
+
+            <div class="galeria-produto">
+
+                <div class="imagem-principal-container"
+                     onclick="abrirLightboxImpressora()">
+
+                    <img
+                        src="imagens/impressora-1.jpg"
+                        alt="Impressora Epson EcoTank L3250"
+                        class="imagem-principal"
+                        id="imagemPrincipal">
+
+                </div>
+
+                <div class="miniaturas">
+
+                    <img src="imagens/impressora-1.jpg"
+                         alt="Vista frontal da impressora"
+                         onclick="trocarImagemImpressora(0)">
+
+                    <img src="imagens/impressora-2.jpg"
+                         alt="Vista lateral da impressora"
+                         onclick="trocarImagemImpressora(1)">
+
+                    <img src="imagens/impressora-3.jpg"
+                         alt="Vista superior da impressora"
+                         onclick="trocarImagemImpressora(2)">
+
+                    <img src="imagens/impressora-4.jpg"
+                         alt="Detalhes da impressora"
+                         onclick="trocarImagemImpressora(3)">
+
+                </div>
+
+            </div>
+
+            <div class="informacoes-produto">
+
+                <h2>Impressora Multifuncional Epson EcoTank L3250</h2>
+
+                <p>
+                    A Epson EcoTank L3250 é uma impressora multifuncional
+                    desenvolvida para facilitar as tarefas do dia a dia,
+                    oferecendo impressão, cópia e digitalização em um
+                    único equipamento.
+                </p>
+
+                <h3>Especificações do Produto</h3>
+
+                <ul class="lista-especificacoes">
+                    <li>Marca: Epson</li>
+                    <li>Modelo: EcoTank L3250</li>
+                    <li>Tipo: Multifuncional</li>
+                    <li>Funções: Imprimir, copiar e digitalizar</li>
+                    <li>Conectividade: Wi-Fi e USB</li>
+                    <li>Sistema de tinta: Tanques recarregáveis</li>
+                    <li>Impressão: Colorida</li>
+                    <li>Uso: Residencial e escritório</li>
+                </ul>
+
+                <p class="preco-detalhe">R$ 1.099,90</p>
+
+                <button
+                    type="button"
+                    class="botao-adicionar-detalhe adicionar-carrinho"
+                    data-nome="Impressora Multifuncional Epson EcoTank L3250"
+                    data-preco="1099.90"
+                    data-imagem="imagens/impressora-1.jpg">
+                    Adicionar ao carrinho
+                </button>
+
+                <a href="produtos.html" class="botao-voltar">
+                    Voltar aos Produtos
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="lightbox" id="lightbox">
+
+        <span class="fechar-lightbox" onclick="fecharLightboxImpressora()">
+            &times;
+        </span>
+
+        <span class="seta seta-esquerda" onclick="mudarImagemImpressora(-1)">
+            &#10094;
+        </span>
+
+        <img src="imagens/impressora-1.jpg"
+             alt="Imagem ampliada da impressora"
+             id="imagemLightbox">
+
+        <span class="seta seta-direita" onclick="mudarImagemImpressora(1)">
+            &#10095;
+        </span>
+
+        <div class="contador-imagens" id="contadorImagens">
+            1 / 4
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Nextstage Technology - Qualidade por preço justo.</p>
+        <p>Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const imagensImpressora = [
+            "imagens/impressora-1.jpg",
+            "imagens/impressora-2.jpg",
+            "imagens/impressora-3.jpg",
+            "imagens/impressora-4.jpg"
+        ];
+
+        let indiceImpressora = 0;
+
+        function trocarImagemImpressora(indice) {
+            indiceImpressora = indice;
+
+            document.getElementById("imagemPrincipal").src =
+                imagensImpressora[indiceImpressora];
+        }
+
+        function abrirLightboxImpressora() {
+            document.getElementById("lightbox").classList.add("ativo");
+            atualizarLightboxImpressora();
+        }
+
+        function atualizarLightboxImpressora() {
+            document.getElementById("imagemLightbox").src =
+                imagensImpressora[indiceImpressora];
+
+            document.getElementById("contadorImagens").textContent =
+                (indiceImpressora + 1) + " / " + imagensImpressora.length;
+        }
+
+        function mudarImagemImpressora(direcao) {
+            indiceImpressora += direcao;
+
+            if (indiceImpressora >= imagensImpressora.length) {
+                indiceImpressora = 0;
+            }
+
+            if (indiceImpressora < 0) {
+                indiceImpressora = imagensImpressora.length - 1;
+            }
+
+            trocarImagemImpressora(indiceImpressora);
+            atualizarLightboxImpressora();
+        }
+
+        function fecharLightboxImpressora() {
+            document.getElementById("lightbox").classList.remove("ativo");
+        }
+
+        document.getElementById("lightbox").addEventListener("click", function(event) {
+            if (event.target === this) {
+                fecharLightboxImpressora();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            const lightbox = document.getElementById("lightbox");
+
+            if (!lightbox.classList.contains("ativo")) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                mudarImagemImpressora(1);
+            }
+
+            if (event.key === "ArrowLeft") {
+                mudarImagemImpressora(-1);
+            }
+
+            if (event.key === "Escape") {
+                fecharLightboxImpressora();
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

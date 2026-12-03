@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notebook ASUS Vivobook 16 X1605 - Nextstage Technology</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #080d19;
+            color: #e8efff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            text-align: center;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, #101d38, #080d19);
+            border: 1px solid #153d75;
+            border-radius: 14px;
+            box-shadow: 0 0 18px rgba(0, 119, 255, 0.16);
+        }
+
+        header h1 {
+            color: #39a5ff;
+            text-shadow: 0 0 12px rgba(0, 132, 255, 0.65);
+            margin-bottom: 8px;
+        }
+
+        header h2 {
+            color: #c4d9f5;
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        nav {
+            margin-top: 22px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #dceaff;
+            text-decoration: none;
+            margin: 7px 10px;
+            transition: 0.3s;
+        }
+
+        nav a::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: #168cff;
+            box-shadow: 0 0 7px #168cff, 0 0 14px #168cff;
+        }
+
+        nav a:hover {
+            color: #39a5ff;
+            text-shadow: 0 0 10px #168cff;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #168cff,
+                transparent
+            );
+            margin: 28px 0;
+        }
+
+        main > h2 {
+            text-align: center;
+            color: #42aaff;
+            text-shadow: 0 0 10px rgba(0, 132, 255, 0.45);
+        }
+
+        /* ÁREA DO PRODUTO */
+
+        .produto-detalhe {
+            max-width: 1250px;
+            margin: 35px auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* GALERIA */
+
+        .galeria-produto {
+            width: 100%;
+        }
+
+        .imagem-principal-container {
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+            background: #101827;
+            border: 1px solid #1768b8;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 18px rgba(0, 119, 255, 0.15);
+        }
+
+        .imagem-principal {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.25);
+            transition: transform 0.35s ease;
+        }
+
+        .imagem-principal-container:hover .imagem-principal {
+            transform: scale(1.34);
+        }
+
+        .miniaturas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .miniaturas img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border: 1px solid #24517e;
+            border-radius: 9px;
+            cursor: pointer;
+            background: #101827;
+            transition: 0.3s;
+        }
+
+        .miniaturas img:hover {
+            border: 2px solid #168cff;
+            box-shadow: 0 0 12px #168cff;
+            transform: translateY(-3px);
+        }
+
+        /* INFORMAÇÕES */
+
+        .informacoes-produto {
+            background: linear-gradient(145deg, #111e34, #0b1425);
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #1b5b99;
+            box-shadow: 0 0 20px rgba(0, 119, 255, 0.14);
+        }
+
+        .informacoes-produto h2 {
+            color: #42aaff;
+            margin-top: 0;
+            line-height: 1.4;
+            text-shadow: 0 0 9px rgba(0, 132, 255, 0.3);
+        }
+
+        .informacoes-produto p {
+            color: #d0dcef;
+            line-height: 1.8;
+        }
+
+        .informacoes-produto h3 {
+            color: #42aaff;
+            margin-top: 28px;
+            border-bottom: 1px solid #24517e;
+            padding-bottom: 9px;
+        }
+
+        .lista-especificacoes {
+            padding-left: 22px;
+            line-height: 2;
+            color: #d0dcef;
+        }
+
+        .lista-especificacoes li::marker {
+            color: #168cff;
+        }
+
+        .preco-detalhe {
+            color: #39a5ff !important;
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 28px;
+            text-shadow: 0 0 12px rgba(0, 132, 255, 0.35);
+        }
+
+        /* BOTÃO CARRINHO */
+
+        .adicionar-carrinho {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            background: linear-gradient(135deg, #0878e8, #004ca8);
+            color: white;
+            border: 1px solid #42aaff;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 12px rgba(0, 119, 255, 0.3);
+        }
+
+        .adicionar-carrinho:hover {
+            background: linear-gradient(135deg, #168cff, #0861c9);
+            box-shadow: 0 0 20px rgba(0, 140, 255, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* BOTÃO VOLTAR */
+
+        .botao-voltar {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: #172b46;
+            color: #dceaff;
+            text-decoration: none;
+            border: 1px solid #2876ba;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .botao-voltar:hover {
+            background: #0878e8;
+            color: white;
+            box-shadow: 0 0 12px #0878e8;
+        }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 15, 0.96);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.ativo {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .fechar-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 42px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .seta-lightbox {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 38px;
+            background: rgba(15, 40, 75, 0.65);
+            border: 1px solid #168cff;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 12px 17px;
+            transition: 0.3s;
+        }
+
+        .seta-lightbox:hover {
+            background: #0878e8;
+            box-shadow: 0 0 15px #168cff;
+        }
+
+        .seta-esquerda {
+            left: 20px;
+        }
+
+        .seta-direita {
+            right: 20px;
+        }
+
+        .contador-imagens {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 16px;
+            background: #10233e;
+            border: 1px solid #168cff;
+            border-radius: 20px;
+            padding: 7px 15px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #a9bfdc;
+            background: #0c1729;
+            border: 1px solid #183c64;
+            border-radius: 12px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 950px) {
+
+            .produto-detalhe {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .imagem-principal-container {
+                height: 420px;
+            }
+
+            .informacoes-produto {
+                padding: 22px;
+            }
+
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .produto-detalhe {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .imagem-principal-container {
+                height: 360px;
+            }
+
+            .imagem-principal {
+                transform: scale(1.15);
+            }
+
+            .imagem-principal-container:hover .imagem-principal {
+                transform: scale(1.2);
+            }
+
+            .miniaturas img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .informacoes-produto {
+                padding: 20px;
+            }
+
+            .preco-detalhe {
+                font-size: 28px;
+            }
+
+            .lightbox img {
+                max-width: 95%;
+                max-height: 75%;
+            }
+
+            .seta-lightbox {
+                font-size: 25px;
+                padding: 9px 12px;
+            }
+
+            .seta-esquerda {
+                left: 5px;
+            }
+
+            .seta-direita {
+                right: 5px;
+            }
+
+            nav a {
+                margin: 6px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .imagem-principal-container {
+                height: 300px;
+            }
+
+            .imagem-principal {
+                transform: scale(1.1);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Nextstage Technology</h1>
+
+        <h2>Tecnologia para o próximo nível</h2>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="quem-somos.html">Quem Somos</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+    </header>
+
+    <hr>
+
+    <main>
+
+        <h2>Detalhes do Produto</h2>
+
+        <div class="produto-detalhe">
+
+            <!-- GALERIA DE IMAGENS -->
+
+            <div class="galeria-produto">
+
+                <div class="imagem-principal-container">
+
+                    <img
+                        id="imagemPrincipal"
+                        class="imagem-principal"
+                        src="imagens/notebook-1.jpg"
+                        alt="Notebook ASUS Vivobook 16 X1605"
+                        onclick="notebookAbrirLightbox(indiceNotebook)">
+
+                </div>
+
+                <div class="miniaturas">
+
+                    <img
+                        src="imagens/notebook-1.jpg"
+                        alt="Notebook ASUS Vivobook 16 imagem 1"
+                        onclick="notebookTrocarImagem(0)">
+
+                    <img
+                        src="imagens/notebook-2.jpg"
+                        alt="Notebook ASUS Vivobook 16 imagem 2"
+                        onclick="notebookTrocarImagem(1)">
+
+                    <img
+                        src="imagens/notebook-3.jpg"
+                        alt="Notebook ASUS Vivobook 16 imagem 3"
+                        onclick="notebookTrocarImagem(2)">
+
+                    <img
+                        src="imagens/notebook-4.jpg"
+                        alt="Notebook ASUS Vivobook 16 imagem 4"
+                        onclick="notebookTrocarImagem(3)">
+
+                </div>
+
+            </div>
+
+            <!-- INFORMAÇÕES DO PRODUTO -->
+
+            <div class="informacoes-produto">
+
+                <h2>Notebook ASUS Vivobook 16 X1605</h2>
+
+                <p>
+                    O ASUS Vivobook 16 combina desempenho, praticidade
+                    e uma tela ampla para atividades de estudo, trabalho
+                    e entretenimento. Seu design moderno oferece conforto
+                    para o uso diário.
+                </p>
+
+                <h3>Especificações técnicas</h3>
+
+                <ul class="lista-especificacoes">
+
+                    <li>Marca: ASUS</li>
+                    <li>Modelo: Vivobook 16 X1605</li>
+                    <li>Tela: 16 polegadas</li>
+                    <li>Resolução: WUXGA</li>
+                    <li>Proporção de tela: 16:10</li>
+                    <li>Processador: Intel Core, conforme configuração</li>
+                    <li>Memória RAM: até 16 GB, conforme configuração</li>
+                    <li>Armazenamento: SSD de até 1 TB, conforme configuração</li>
+                    <li>Webcam: HD</li>
+                    <li>Dobradiça com abertura de até 180 graus</li>
+                    <li>Peso aproximado: 1,88 kg</li>
+
+                </ul>
+
+                <p class="preco-detalhe">R$ 2.499,00</p>
+
+                <p>Produto disponível em nossa loja.</p>
+
+                <button
+                    type="button"
+                    class="adicionar-carrinho"
+                    data-nome="Notebook ASUS Vivobook 16 X1605"
+                    data-preco="2499"
+                    data-imagem="imagens/notebook-1.jpg">
+
+                    🛒 Adicionar ao carrinho
+
+                </button>
+
+                <a href="produtos.html" class="botao-voltar">
+                    Voltar aos produtos
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <hr>
+
+    <footer>
+
+        <p>Nextstage Technology - Qualidade por preço justo.</p>
+
+        <p>Todos os direitos reservados.</p>
+
+    </footer>
+
+    <!-- VISUALIZADOR DE IMAGENS -->
+
+    <div class="lightbox" id="lightbox">
+
+        <button
+            class="fechar-lightbox"
+            onclick="notebookFecharLightbox()"
+            aria-label="Fechar imagem">
+
+            &times;
+
+        </button>
+
+        <button
+            class="seta-lightbox seta-esquerda"
+            onclick="notebookMudarImagem(-1)"
+            aria-label="Imagem anterior">
+
+            &#10094;
+
+        </button>
+
+        <img
+            id="imagemAmpliada"
+            src="imagens/notebook-1.jpg"
+            alt="Imagem ampliada do Notebook ASUS Vivobook 16">
+
+        <button
+            class="seta-lightbox seta-direita"
+            onclick="notebookMudarImagem(1)"
+            aria-label="Próxima imagem">
+
+            &#10095;
+
+        </button>
+
+        <div class="contador-imagens" id="contadorImagens">
+            1 / 4
+        </div>
+
+    </div>
+
+    <!-- GALERIA DO NOTEBOOK -->
+
+    <script>
+
+        const imagensNotebook = [
+            "imagens/notebook-1.jpg",
+            "imagens/notebook-2.jpg",
+            "imagens/notebook-3.jpg",
+            "imagens/notebook-4.jpg"
+        ];
+
+        let indiceNotebook = 0;
+
+        function notebookTrocarImagem(indice) {
+
+            indiceNotebook = indice;
+
+            document.getElementById("imagemPrincipal").src =
+                imagensNotebook[indiceNotebook];
+
+        }
+
+        function notebookAbrirLightbox(indice) {
+
+            indiceNotebook = indice;
+
+            notebookAtualizarLightbox();
+
+            document.getElementById("lightbox").classList.add("ativo");
+
+        }
+
+        function notebookAtualizarLightbox() {
+
+            document.getElementById("imagemAmpliada").src =
+                imagensNotebook[indiceNotebook];
+
+            document.getElementById("contadorImagens").textContent =
+                (indiceNotebook + 1) + " / " + imagensNotebook.length;
+
+        }
+
+        function notebookMudarImagem(direcao) {
+
+            indiceNotebook += direcao;
+
+            if (indiceNotebook >= imagensNotebook.length) {
+                indiceNotebook = 0;
+            }
+
+            if (indiceNotebook < 0) {
+                indiceNotebook = imagensNotebook.length - 1;
+            }
+
+            notebookAtualizarLightbox();
+
+        }
+
+        function notebookFecharLightbox() {
+
+            document.getElementById("lightbox").classList.remove("ativo");
+
+        }
+
+        document.getElementById("lightbox").addEventListener("click", function(event) {
+
+            if (event.target === this) {
+                notebookFecharLightbox();
+            }
+
+        });
+
+        document.addEventListener("keydown", function(event) {
+
+            const lightbox = document.getElementById("lightbox");
+
+            if (!lightbox.classList.contains("ativo")) {
+                return;
+            }
+
+            if (event.key === "ArrowRight") {
+                notebookMudarImagem(1);
+            }
+
+            if (event.key === "ArrowLeft") {
+                notebookMudarImagem(-1);
+            }
+
+            if (event.key === "Escape") {
+                notebookFecharLightbox();
+            }
+
+        });
+
+    </script>
+
+    <!-- SCRIPT GERAL DO SITE E DO CARRINHO -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
